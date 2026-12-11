@@ -10,6 +10,7 @@ export type Download = components['schemas']['Download']
 export type DownloadClient = components['schemas']['DownloadClient']
 export type Wanted = components['schemas']['Wanted']
 export type Finished = components['schemas']['Finished']
+export type CalendarItem = components['schemas']['CalendarItem']
 export type Arr = Wanted['app']
 export type WantedKind = 'missing' | 'cutoff'
 export type DownloadRef = { client: Download['client']; id: string }
@@ -57,6 +58,18 @@ export function useRecent() {
     queryKey: ['downloads', 'recent'],
     queryFn: () => unwrap(api.GET('/api/downloads/recent')),
     refetchInterval: 60_000,
+  })
+}
+
+/** Episodes airing and films released from start until end. */
+export function useCalendar(start: Date, end: Date, enabled = true) {
+  const query = { start: start.toISOString(), end: end.toISOString() }
+  return useQuery({
+    queryKey: ['downloads', 'calendar', query],
+    queryFn: () => unwrap(api.GET('/api/downloads/calendar', { params: { query } })),
+    placeholderData: keepPreviousData,
+    refetchInterval: 5 * 60_000,
+    enabled,
   })
 }
 

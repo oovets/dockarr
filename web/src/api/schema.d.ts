@@ -542,6 +542,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/downloads/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Monitored episodes airing and films released from start until end, from Sonarr and Radarr
+         * @description A film is listed once for each of its release dates (cinemas, digital, physical) in the range.
+         */
+        get: operations["get-calendar"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/downloads/clear": {
         parameters: {
             query?: never;
@@ -2014,6 +2034,31 @@ export interface components {
             secrets: {
                 [key: string]: boolean;
             };
+        };
+        CalendarItem: {
+            /** @enum {string} */
+            app: "sonarr" | "radarr";
+            /** @description e.g. S02E07, for an episode */
+            code?: string;
+            /** Format: date-time */
+            date: string;
+            /** @description The episode's title */
+            episode?: string;
+            /**
+             * Format: int64
+             * @description The episode's ID in Sonarr
+             */
+            episodeId?: number;
+            hasFile: boolean;
+            /**
+             * Format: int64
+             * @description The series' or film's ID in its app, for its poster
+             */
+            id: number;
+            /** @enum {string} */
+            release: "air" | "cinemas" | "digital" | "physical";
+            /** @description The series, or the film with its year */
+            title: string;
         };
         Card: {
             rows: components["schemas"]["CardRow"][];
@@ -6065,6 +6110,75 @@ export interface operations {
             };
             /** @description Error */
             default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+        };
+    };
+    "get-calendar": {
+        parameters: {
+            query: {
+                start: string;
+                /** @description At most 62 days after start */
+                end: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarItem"][];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ErrorModel"];
+                };
+            };
+            /** @description Bad Gateway */
+            502: {
                 headers: {
                     [name: string]: unknown;
                 };
