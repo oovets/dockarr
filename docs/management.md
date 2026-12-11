@@ -67,6 +67,10 @@ Steps for apps you turned off are skipped. dockarr connects the apps to each oth
 
 Click any title to see its details: poster, ratings, its file, plays, and buttons to open it in Plex, Sonarr, Radarr or Seerr.
 
+## Calendar
+
+**Calendar** (`g k`) shows a week of what Sonarr and Radarr expect, a column a day (a list of days on a narrow screen): monitored episodes with their air time, and films on each of their release dates, in cinemas, digital and physical. Each is marked **Downloaded** once it's in the library, or **Missing** when its date has passed without it. **Previous** (`p`), **This week** (`t`) and **Next** (`n`) move between weeks, and **TV** or **Films** shows only one app. Times are in your browser's time zone. Click a title to see its details.
+
 ## Requests
 
 ![Requests waiting for approval](images/requests.png)
@@ -205,7 +209,7 @@ dockarr always keeps at least one admin, and an admin can't change their own rol
 | Keys | Action |
 |---|---|
 | `⌘K` / `Ctrl K` | Command palette: jump to any app or page, run a command, change preferences |
-| `g` then `o` `a` `q` `c` `r` `d` `b` `t` `l` `e` `i` `s` `p` `u` | Go to Overview, Apps, Downloads, Statistics, Requests, Storage, Backups, Stack, Logs, Events, IRC Bots, Settings, Users (admins), Account |
+| `g` then `o` `a` `q` `k` `c` `r` `d` `b` `t` `l` `e` `i` `s` `p` `u` | Go to Overview, Apps, Downloads, Calendar, Statistics, Requests, Storage, Backups, Stack, Logs, Events, IRC Bots, Settings, Users (admins), Account |
 | `1`–`9` | Focus a numbered panel |
 | `[` | Collapse the sidebar |
 | `L` | Light or dark mode |
